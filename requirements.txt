@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+httpx
+redis
+sqlalchemy
+pymysql
+python-jose
+passlib[bcrypt]
+sqlmodel
+pydantic-settings
+python-multipart
+openai
