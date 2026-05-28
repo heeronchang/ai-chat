@@ -20,4 +20,4 @@ class Settings(BaseSettings):
 
 
 # Settings will be loaded from the .env file specified in model_config
-settings = Settings() # type: ignore[call-arg]
+settings = Settings()  # type: ignore[call-arg]

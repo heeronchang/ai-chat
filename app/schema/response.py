@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Optional, Generic, TypeVar, Any
+from typing import Optional, Generic, TypeVar
 
 T = TypeVar("T")
 
@@ -32,8 +32,8 @@ class Response(BaseModel, Generic[T]):
         return cls(code=code, message=message, data=None)
 
 
-class GenerateResponse(BaseModel):
-    content: str
+class ChatResponse(BaseModel):
+    content: Optional[str] = None
     reasoning: Optional[str] = None
     tokens: Optional[int] = 0
     done: Optional[bool] = True

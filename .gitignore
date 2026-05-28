@@ -1,3 +1,6 @@
 .env
 **/__pycache__/
 /shartup/
+**/.trae/**
+skills-lock.json
+**/__init__.py

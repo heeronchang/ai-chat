@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
 
-class GenerateRequest(BaseModel):
+class ChatRequest(BaseModel):
     content: str
     role: str = "user"

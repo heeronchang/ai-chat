@@ -1,18 +1,20 @@
 from typing import List
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
-from app.schema.request import GenerateRequest
+from app.schema.request import ChatRequest
 from app.service.chat_service import chat_stream
-from app.utils.request_trace_id import generate_request_id
+from app.utils.request_trace_id import request_id
 
 router = APIRouter()
+
+
 @router.post("/chat")
 async def chat(
-    reqs: List[GenerateRequest],
+    reqs: List[ChatRequest],
 ):
-    request_id = generate_request_id()
+    chat_request_id = request_id()
     return StreamingResponse(
-        chat_stream(reqs, request_id),
+        chat_stream(reqs, chat_request_id),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
